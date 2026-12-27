@@ -43,7 +43,7 @@ chart('Registrations by source, monthly','bar',M,[0,2,3].map(i=>[src[i].split('-
 chart('HRP and teenage pregnancies','line',M,[['HRP',ser(hr)],['Teenage',ser(tn)]]);
 chart('Registrations by district','bar',names,[['Registered',names.map(d=>tot([d]))]],{h:1});
 chart('Abortions and deaths','line',M,[['Abortions inside',ser(ab[0])],['Abortions outside',ser(ab[1])],['Deaths',ser('Deaths')]]);
-cols=[['Registered',tot],['HRP',d=>v(hr,d)],['HRP %',d=>P(v(hr,d),tot(d))],['Teenage',d=>v(tn,d)],['Deaths',d=>v('Deaths',d)]]}
+cols=[['Registered',tot],['HRP',d=>v(hr,d)],['HRP %',d=>P(v(hr,d),tot(d))],['Teenage',d=>v(tn,d)],['Abortions inside JANANI',d=>v(ab[0],d)],['Abortions outside JANANI',d=>v(ab[1],d)],['Deaths',d=>v('Deaths',d)]]}
 if(key=='anc'){const I=['ANC1','ANC2','ANC3','ANC4'],reg=v('PW registered');
 cards([['PW registered',F(reg),when],...I.map(n=>[n,F(v(n)),P(v(n),reg)+' of registered']),['4 or more ANC',F(v('4 or more ANC')),P(v('4 or more ANC'),reg)+' of registered']]);
 chart('ANC funnel','bar',['Registered',...I],[['Women',[reg,...I.map(n=>v(n))]]]);
@@ -83,6 +83,6 @@ function setup(){const R=D[$('r').value];opt($('d'),[['','All districts'],...(R.
 $('xl').textContent=R.type=='ts'?'Month':'Status filter: '+R.dims[0];
 opt($('x'),R.type=='ts'?[['','All months'],...R.months.map((m,i)=>[i,m])]:[['','All'],...[...new Set(R.rows.map(r=>r[1]))].map(x=>[x,x])]);draw()}
 opt($('r'),Object.entries(D).map(([k,v])=>[k,v.name+' Report']));
-$('s').textContent='Delhi, 2026 · Source: six report exports dated 27 Dec 2026 (registry files as supplied)';
+$('s').textContent='Delhi 2026 data as on 27th Dec 2026';
 $('q').oninput=facList;$('r').onchange=setup;$('d').onchange=$('x').onchange=draw;matchMedia('(prefers-color-scheme:dark)').onchange=draw;setup();
 </script>
